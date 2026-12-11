@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>RHI 简体中文版 — ReShade HDR Installer</title>
-<meta name="description" content="RHI（ReShade HDR Installer）简体中文分支。完整汉化界面，开源免费，GPL-3.0。">
+<title>RHI 简体中文分支 — 已归档</title>
+<meta name="description" content="RHI 简体中文分支已归档。官方 RankFTW/RHI 自 v2.9.6.4（2026-12-04）起内置简体中文，覆盖 5424/5427 条（99.94%），请直接使用官方版本。">
 <style>
   :root{
     --bg:#0a0e17; --bg2:#0f1420; --card:#141b2b; --line:#1f2937;
@@ -23,138 +23,94 @@
   a{color:var(--blue);text-decoration:none}
   a:hover{text-decoration:underline}
   .wrap{max-width:var(--max);margin:0 auto;padding:0 24px}
+  code{font-family:ui-monospace,SFMono-Regular,Consolas,"Liberation Mono",monospace}
+  .inl{background:var(--card);border:1px solid var(--line);padding:1px 7px;border-radius:5px;color:var(--cyan);font-size:12.5px;white-space:nowrap}
 
-  /* ── nav ── */
-  nav{
-    position:sticky;top:0;z-index:50;
-    background:rgba(10,14,23,.82);backdrop-filter:blur(12px);
-    border-bottom:1px solid var(--line);
-  }
+  nav{position:sticky;top:0;z-index:50;background:rgba(10,14,23,.82);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
   nav .wrap{display:flex;align-items:center;height:60px;gap:28px}
   .logo{display:flex;align-items:center;gap:9px;font-weight:700;font-size:17px;letter-spacing:.3px}
-  .logo .dot{
-    width:9px;height:9px;border-radius:50%;
-    background:var(--blue);box-shadow:0 0 12px var(--blue);
-  }
+  .logo .dot{width:9px;height:9px;border-radius:50%;background:var(--amb);box-shadow:0 0 12px var(--amb)}
   nav .links{margin-left:auto;display:flex;gap:24px;font-size:14px}
   nav .links a{color:var(--tx2)}
   nav .links a:hover{color:var(--tx);text-decoration:none}
 
-  /* ── hero ── */
-  header{padding:84px 0 68px;position:relative;overflow:hidden}
+  header{padding:76px 0 60px;position:relative;overflow:hidden}
   header::before{
     content:"";position:absolute;inset:0;
     background:
-      radial-gradient(760px 340px at 22% -8%,rgba(77,141,255,.20),transparent 62%),
-      radial-gradient(620px 300px at 88% 4%,rgba(56,189,248,.13),transparent 60%);
+      radial-gradient(760px 340px at 22% -8%,rgba(77,141,255,.18),transparent 62%),
+      radial-gradient(620px 300px at 88% 4%,rgba(251,191,36,.10),transparent 60%);
     pointer-events:none;
   }
   header .wrap{position:relative}
   .badge{
     display:inline-flex;align-items:center;gap:7px;
-    background:rgba(52,211,153,.11);border:1px solid rgba(52,211,153,.30);
-    color:var(--grn);border-radius:999px;padding:5px 14px;
+    background:rgba(251,191,36,.10);border:1px solid rgba(251,191,36,.32);
+    color:var(--amb);border-radius:999px;padding:5px 14px;
     font-size:12.5px;font-weight:600;margin-bottom:22px;
   }
-  .badge .pulse{width:6px;height:6px;border-radius:50%;background:var(--grn);animation:p 2s infinite}
-  @keyframes p{0%,100%{opacity:1}50%{opacity:.35}}
-  h1{font-size:clamp(32px,5.4vw,52px);line-height:1.16;font-weight:800;letter-spacing:-.6px}
-  h1 .grad{
-    background:linear-gradient(96deg,var(--blue) 0%,var(--cyan) 100%);
-    -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
-  }
-  .sub{color:var(--tx2);font-size:clamp(15px,2.1vw,18px);margin-top:18px;max-width:660px}
+  .badge .pip{width:6px;height:6px;border-radius:50%;background:var(--amb)}
+  h1{font-size:clamp(30px,5.1vw,50px);line-height:1.16;font-weight:800;letter-spacing:-.6px}
+  h1 .grad{background:linear-gradient(96deg,var(--blue) 0%,var(--cyan) 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+  .sub{color:var(--tx2);font-size:clamp(15px,2.1vw,18px);margin-top:18px;max-width:700px}
   .cta{display:flex;flex-wrap:wrap;gap:13px;margin-top:32px}
-  .btn{
-    display:inline-flex;align-items:center;gap:9px;
-    padding:13px 25px;border-radius:10px;font-weight:650;font-size:15px;
-    border:1px solid transparent;transition:.18s;cursor:pointer;
-  }
+  .btn{display:inline-flex;align-items:center;gap:9px;padding:13px 25px;border-radius:10px;font-weight:650;font-size:15px;border:1px solid transparent;transition:.18s;cursor:pointer}
   .btn:hover{text-decoration:none;transform:translateY(-1px)}
   .btn-p{background:linear-gradient(96deg,var(--blue2),var(--blue));color:#fff;box-shadow:0 6px 22px rgba(77,141,255,.28)}
   .btn-p:hover{box-shadow:0 9px 28px rgba(77,141,255,.40)}
   .btn-s{background:var(--card);color:var(--tx);border-color:var(--line)}
   .btn-s:hover{border-color:var(--blue);background:#182135}
   .meta{margin-top:19px;color:var(--tx3);font-size:13.5px;display:flex;flex-wrap:wrap;gap:9px 18px}
-  .meta code{background:var(--card);padding:2px 8px;border-radius:5px;color:var(--cyan);font-size:12.5px}
+  .meta b{color:var(--tx2);font-weight:600}
 
-  /* ── stats ── */
-  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:52px}
-  .stat{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:20px 18px}
-  .stat .n{font-size:27px;font-weight:800;color:var(--blue);letter-spacing:-.5px}
-  .stat .l{color:var(--tx3);font-size:12.5px;margin-top:5px}
+  section{padding:64px 0;border-top:1px solid var(--line)}
+  h2{font-size:clamp(21px,3vw,27px);font-weight:750;letter-spacing:-.2px;margin-bottom:10px}
+  .lead{color:var(--tx2);font-size:15px;margin-bottom:30px;max-width:780px}
 
-  /* ── sections ── */
-  section{padding:66px 0}
-  h2{font-size:clamp(24px,3.4vw,32px);font-weight:750;letter-spacing:-.4px;margin-bottom:12px}
-  .lead{color:var(--tx2);margin-bottom:36px;max-width:660px}
-  .grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}
-  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:24px;transition:.18s}
-  .card:hover{border-color:#2c3a52;transform:translateY(-2px)}
-  .card h3{font-size:16.5px;margin-bottom:9px;display:flex;align-items:center;gap:9px}
-  .card p{color:var(--tx2);font-size:14.5px}
-  .ico{
-    width:31px;height:31px;border-radius:8px;flex-shrink:0;
-    display:grid;place-items:center;font-size:15px;
-    background:rgba(77,141,255,.13);border:1px solid rgba(77,141,255,.24);
-  }
+  .notice{background:rgba(251,191,36,.07);border:1px solid rgba(251,191,36,.28);border-left:4px solid var(--amb);border-radius:10px;padding:20px 22px;margin-top:30px}
+  .notice p{color:var(--tx2);font-size:14.5px}
+  .notice p + p{margin-top:9px}
+  .notice b{color:var(--tx)}
 
-  /* steps */
-  .steps{counter-reset:s;display:grid;gap:13px}
-  .step{
-    display:flex;gap:17px;background:var(--card);border:1px solid var(--line);
-    border-radius:var(--r);padding:20px 22px;
-  }
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:22px}
+  table{width:100%;border-collapse:collapse;font-size:14px}
+  th,td{padding:12px 14px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+  th{color:var(--tx3);font-weight:600;font-size:12.5px;text-transform:uppercase;letter-spacing:.6px;white-space:nowrap}
+  tbody tr:last-child td{border-bottom:none}
+  td code{color:var(--cyan);font-size:12.5px;word-break:break-all}
+  .hash{color:var(--tx2);font-size:11.5px;letter-spacing:.2px}
+  .yes{color:var(--grn);font-weight:600}
+  .no{color:var(--red);font-weight:600}
+  .dim{color:var(--tx3)}
+
+  .steps{display:grid;gap:14px;counter-reset:s}
+  .step{display:grid;grid-template-columns:38px 1fr;gap:16px;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px 20px}
   .step::before{
     counter-increment:s;content:counter(s);
-    width:29px;height:29px;flex-shrink:0;border-radius:50%;
-    background:linear-gradient(96deg,var(--blue2),var(--blue));
-    color:#fff;display:grid;place-items:center;font-size:14px;font-weight:700;
+    width:30px;height:30px;border-radius:50%;
+    display:flex;align-items:center;justify-content:center;
+    background:rgba(77,141,255,.14);border:1px solid rgba(77,141,255,.34);
+    color:var(--blue);font-weight:700;font-size:14px;
   }
-  .step h4{margin:0 0 5px;font-size:15.5px}
+  .step h4{font-size:15px;font-weight:650;margin-bottom:5px}
   .step p{color:var(--tx2);font-size:14px}
 
-  /* callout */
-  .note{
-    border-left:3px solid var(--amb);background:rgba(251,191,36,.07);
-    border-radius:0 var(--r) var(--r) 0;padding:17px 20px;margin-top:18px;
-  }
-  .note b{color:var(--amb)}
-  .note.blue{border-color:var(--blue);background:rgba(77,141,255,.07)}
-  .note.blue b{color:var(--blue)}
-  .note p{color:var(--tx2);font-size:14.5px}
-  .note p+p{margin-top:8px}
-
-  code.inl{background:#0d1420;border:1px solid var(--line);padding:2px 7px;border-radius:5px;
-    color:var(--cyan);font-size:13px;font-family:ui-monospace,SFMono-Regular,Consolas,monospace}
-
-  /* faq */
-  details{background:var(--card);border:1px solid var(--line);border-radius:var(--r);
-    margin-bottom:11px;overflow:hidden}
-  summary{padding:16px 20px;cursor:pointer;font-weight:600;font-size:15px;list-style:none;
-    display:flex;align-items:center;justify-content:space-between}
+  details{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:0;margin-bottom:11px;overflow:hidden}
+  summary{cursor:pointer;padding:16px 20px;font-weight:650;font-size:14.5px;list-style:none;display:flex;align-items:center;gap:10px}
   summary::-webkit-details-marker{display:none}
-  summary::after{content:"+";color:var(--blue);font-size:21px;font-weight:400;line-height:1}
-  details[open] summary::after{content:"−"}
-  details[open] summary{border-bottom:1px solid var(--line)}
-  details .body{padding:16px 20px;color:var(--tx2);font-size:14.5px}
-  details .body p+p{margin-top:9px}
+  summary::before{content:"+";color:var(--blue);font-weight:700;font-size:16px;width:12px}
+  details[open] summary::before{content:"−"}
+  details .body{padding:0 20px 18px 42px;color:var(--tx2);font-size:14px}
+  details .body p + p{margin-top:8px}
 
-  /* table */
-  table{width:100%;border-collapse:collapse;font-size:14px}
-  th,td{padding:11px 14px;text-align:left;border-bottom:1px solid var(--line)}
-  th{color:var(--tx3);font-weight:600;font-size:12.5px;text-transform:uppercase;letter-spacing:.5px}
-  td code{font-size:12.5px}
-  .hash{word-break:break-all;font-size:11.5px !important;color:var(--tx3)}
+  footer{border-top:1px solid var(--line);padding:28px 0;color:var(--tx3);font-size:13px}
+  footer .wrap{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between}
+  footer .sp a{color:var(--tx2)}
 
-  footer{border-top:1px solid var(--line);padding:38px 0;margin-top:26px;color:var(--tx3);font-size:13.5px}
-  footer .wrap{display:flex;flex-wrap:wrap;gap:12px 26px;align-items:center}
-  footer .sp{margin-left:auto}
-
-  @media(max-width:760px){
-    .stats{grid-template-columns:repeat(2,1fr)}
+  @media (max-width:720px){
     nav .links{display:none}
-    header{padding:60px 0 48px}
+    th,td{padding:10px 8px;font-size:13px}
+    .step{grid-template-columns:30px 1fr;gap:12px}
   }
 </style>
 </head>
@@ -162,143 +118,137 @@
 
 <nav>
   <div class="wrap">
-    <div class="logo"><span class="dot"></span>RHI 简体中文版</div>
+    <div class="logo"><span class="dot"></span> RHI 简体中文分支</div>
     <div class="links">
-      <a href="#features">功能</a>
-      <a href="#install">安装</a>
-      <a href="#faq">常见问题</a>
-      <a href="https://github.com/DC1024/RHI" target="_blank" rel="noopener">GitHub</a>
+      <a href="#why">归档说明</a>
+      <a href="#compare">与官方对照</a>
+      <a href="#migrate">迁移步骤</a>
+      <a href="#archive">历史版本</a>
+      <a href="#faq">FAQ</a>
     </div>
   </div>
 </nav>
 
 <header>
   <div class="wrap">
-    <div class="badge"><span class="pulse"></span>v2.9.2-zh-cn-12 · 已发布</div>
-    <h1>一个窗口，管好所有游戏的<br><span class="grad">HDR / ReShade / DLSS</span></h1>
+    <div class="badge"><span class="pip"></span> 已归档 · 2026-12-10</div>
+    <h1>官方已内置简体中文<br><span class="grad">本项目完成使命，正式归档</span></h1>
     <p class="sub">
-      RHI（ReShade HDR Installer）的<strong>简体中文分支</strong>。完整汉化界面，开源免费，
-      功能与上游保持同步——唯一改动就是新增了中文。
+      RankFTW/RHI 自 <b>v2.9.6.4（2026-12-04）</b> 起内置简体中文语言包，
+      覆盖 <b>5424 / 5427</b> 条界面文本（99.94%），并支持便携模式与正常自更新。
+      本分支原有的全部差异点已被官方覆盖。
     </p>
     <div class="cta">
-      <a class="btn btn-p" href="https://github.com/DC1024/RHI/releases/download/v2.9.2-zh-cn-12/RHI-zh-CN-v2.9.2-zh-cn-12-win-x64.zip" download>⬇ 下载 v2.9.2-zh-cn-12</a>
-      <a class="btn btn-s" href="https://github.com/DC1024/RHI/releases" target="_blank" rel="noopener">全部版本</a>
-      <a class="btn btn-s" href="https://github.com/DC1024/RHI" target="_blank" rel="noopener">源码</a>
+      <a class="btn btn-p" href="https://github.com/RankFTW/RHI/releases" target="_blank" rel="noopener">下载官方版本 →</a>
+      <a class="btn btn-s" href="#archive">查看历史版本</a>
     </div>
     <div class="meta">
-      <span>版本 <code>v2.9.2-zh-cn-12</code></span>
-      <span>大小 <code>约 62 MB</code></span>
-      <span>许可 <code>GPL-3.0</code></span>
-      <span>平台 <code>Windows x64</code></span>
-    </div>
-
-    <div class="stats">
-      <div class="stat"><div class="n">1787</div><div class="l">已翻译界面词条</div></div>
-      <div class="stat"><div class="n">0</div><div class="l">全口径扫描缺失项</div></div>
-      <div class="stat"><div class="n">2.9.2</div><div class="l">同步上游正式版</div></div>
-      <div class="stat"><div class="n">100%</div><div class="l">免费开源</div></div>
+      <span><b>最后中文版</b> v2.9.2-zh-cn-12（2026-11-10）</span>
+      <span><b>许可</b> GPL-3.0</span>
+      <span><b>状态</b> 只读存档</span>
     </div>
   </div>
 </header>
 
-<section id="features">
+<section id="why">
   <div class="wrap">
-    <h2>它能做什么</h2>
-    <p class="lead">自动扫描你机器上所有商店的游戏库，一键装好 HDR、ReShade 与显卡驱动配置。</p>
-    <div class="grid2">
-      <div class="card">
-        <h3><span class="ico">🎮</span>全库游戏自动识别</h3>
-        <p>跨主流游戏平台扫描本地游戏库，无需手动添加路径。</p>
-      </div>
-      <div class="card">
-        <h3><span class="ico">🌈</span>一键 HDR</h3>
-        <p>自动匹配并安装对应游戏的 HDR 模组；没有专属模组的 Unity / UE 游戏走通用方案。</p>
-      </div>
-      <div class="card">
-        <h3><span class="ico">✨</span>ReShade 全托管</h3>
-        <p>取代官方安装器，自动识别图形 API 并正确命名 DLL，稳定版与 nightly 自动暂存。</p>
-      </div>
-      <div class="card">
-        <h3><span class="ico">⚡</span>DLSS / 帧率限制</h3>
-        <p>DLSS 启用与帧率限制统一管理，含 OptiScaler、UE-Extended、Luma 等模块。</p>
-      </div>
-      <div class="card">
-        <h3><span class="ico">🎨</span>着色器与特效包</h3>
-        <p>Reshade 着色器包、DXVK、Lilium HDR、NVIDIA 驱动配置档统一入口。</p>
-      </div>
-      <div class="card">
-        <h3><span class="ico">🌐</span>简体中文界面</h3>
-        <p>本分支的核心贡献：主界面、设置面板、全部对话框与提示均已汉化，即时切换。</p>
-      </div>
+    <h2>为什么归档</h2>
+    <p class="lead">这个分支存在的唯一理由是补上官方缺失的简体中文。上游补齐之后，继续发布只会让用户停留在旧版本。</p>
+
+    <div class="card" style="overflow-x:auto">
+      <table>
+        <thead><tr><th>时间</th><th>事件</th></tr></thead>
+        <tbody>
+          <tr><td>2026-10-04</td><td>本分支首个中文版发布（<code>v2.8.1-zh-cn-1</code>），当时上游无中文界面</td></tr>
+          <tr><td>2026-11-10</td><td>最后中文版 <code>v2.9.2-zh-cn-12</code>，词条 1787 条，全口径扫描 0 缺失</td></tr>
+          <tr><td>2026-12-03</td><td>上游合并社区简体中文译文（PR #196，译者 HuaHua-Technophile）</td></tr>
+          <tr><td><b>2026-12-04</b></td><td><b>官方 v2.9.6.4 正式内置简体中文</b>，此后每个版本持续更新</td></tr>
+          <tr><td>2026-12-10</td><td>本分支归档，停止发布，README 与本站改为迁移指引</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="notice">
+      <p><b>核心数字：</b>本分支维护 1787 条词条，只能覆盖上游当前 5427 条界面文本的 19.8%。
+         官方语言包一次覆盖 99.94%，并由社区持续维护——继续维护私有字典已无意义。</p>
+      <p><b>不会删除任何东西：</b>历史 release 与 git tag 全部保留，仅停止新版本发布。</p>
     </div>
   </div>
 </section>
 
-<section id="install">
+<section id="compare">
   <div class="wrap">
-    <h2>安装步骤</h2>
-    <p class="lead">先退出正在运行的 RHI。已装官方版的话直接覆盖安装目录即可，设置和模组都会保留。</p>
+    <h2>与官方版本对照</h2>
+    <p class="lead">下表为本分支归档时的状态，与官方 v2.9.6.7 对比。</p>
+    <div class="card" style="overflow-x:auto">
+      <table>
+        <thead><tr><th>能力</th><th>本分支（至 v2.9.2-zh-cn-12）</th><th>官方 v2.9.6.7</th></tr></thead>
+        <tbody>
+          <tr><td>简体中文</td><td>1787 条，覆盖旧版界面</td><td class="yes">5424 / 5427 条（99.94%），含 2.9.3–2.9.6 全部新功能</td></tr>
+          <tr><td>语言切换</td><td>设置内切换，即时生效</td><td>设置内切换，重启生效</td></tr>
+          <tr><td>便携运行</td><td>解压即用</td><td class="yes">支持 <code>portable.mode</code>，数据写入安装目录</td></tr>
+          <tr><td>程序内自更新</td><td class="no">已关闭（避免被英文安装器覆盖）</td><td class="yes">正常可用</td></tr>
+          <tr><td>新功能跟进</td><td class="no">停留在 2.9.2</td><td class="yes">持续更新</td></tr>
+          <tr><td>翻译维护</td><td class="no">单人维护私有字典</td><td class="yes">上游社区 PR 持续补充</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section id="migrate">
+  <div class="wrap">
+    <h2>迁移到官方版</h2>
+    <p class="lead">三步完成，设置、游戏库与已装模组全部保留。</p>
+
     <div class="steps">
       <div class="step">
         <div>
-          <h4>下载 zip 包</h4>
-          <p>取 <code class="inl">RHI-zh-CN-v2.9.2-zh-cn-12-win-x64.zip</code>（约 62 MB）。</p>
+          <h4>下载官方安装器</h4>
+          <p>从 <a href="https://github.com/RankFTW/RHI/releases" target="_blank" rel="noopener">RankFTW/RHI Releases</a>
+             取最新的 <code class="inl">RHI Setup *.exe</code>。</p>
         </div>
       </div>
       <div class="step">
         <div>
-          <h4>整目录解压</h4>
-          <p>解压到任意目录，然后运行其中的 <code class="inl">RHI.exe</code>。</p>
+          <h4>直接运行安装</h4>
+          <p>安装到原目录（默认 <code class="inl">C:\Program Files\RHI</code>）即可覆盖本分支文件。
+             游戏列表、模组记录与设置保存在用户数据目录，不受影响。</p>
         </div>
       </div>
       <div class="step">
         <div>
-          <h4>已装官方版 → 覆盖</h4>
-          <p>把解压出来的<strong>全部文件</strong>覆盖进安装目录（默认 <code class="inl">C:\Program Files\RHI</code>），
-             管理员权限点「继续」即可。游戏列表、已装模组、设置全部保留。</p>
-        </div>
-      </div>
-      <div class="step">
-        <div>
-          <h4>切换中文</h4>
-          <p>启动 → Settings → Language → 简体中文，即时生效。</p>
+          <h4>确认语言</h4>
+          <p>中文 Windows 首次启动会自动选中简体中文；其他系统到
+             <b>Settings › Language › 简体中文</b> 手动选择，重启后生效。</p>
         </div>
       </div>
     </div>
 
-    <div class="note">
-      <p><b>⚠️ 不要只拷贝 exe</b></p>
-      <p>WinAppSDK 的运行时组件必须以真实文件形式放在 exe 旁边，否则启动会报
-         <code class="inl">0x80040111 ClassFactory</code> 并直接退出。官方那个约 100 MB 的单文件 exe
-         是把 <code class="inl">RHI.dll</code> 和 <code class="inl">resources.pri</code> 打包进去的，
-         同理无法这样单独替换。</p>
-    </div>
-
-    <div class="note blue">
-      <p><b>ℹ️ 关于自动更新</b></p>
-      <p>本中文分支<strong>已主动关闭程序内自更新</strong>。原因有两个：上游安装器是英文版，
-         「立即更新」会把中文版覆盖回英文；且本分支发布的是免安装 zip，内置更新器也无法正确应用。
-         要升级请到 <a href="https://github.com/DC1024/RHI/releases" target="_blank" rel="noopener">Releases 页面</a>
-         手动下载新的 <code class="inl">v*-zh-cn-*</code> 包覆盖即可。</p>
+    <div class="notice" style="margin-top:26px">
+      <p><b>需要便携使用？</b>装好后把整个安装目录拷到任意位置，在 <code class="inl">RHI.exe</code>
+         同级新建一个空文件并命名为 <code class="inl">portable.mode</code>。
+         之后所有数据写入该目录下的 <code class="inl">Data</code>，不再写入
+         <code class="inl">%LocalAppData%</code>，整个文件夹可直接搬走。</p>
+      <p class="dim">注意：本分支的老版本自更新是关闭的，不会自动迁移，需要手动运行一次官方安装器。</p>
     </div>
   </div>
 </section>
 
-<section id="req">
+<section id="archive">
   <div class="wrap">
-    <h2>运行环境与校验</h2>
-    <p class="lead">本版本为 framework-dependent，需要系统已安装 .NET 8 桌面运行时（能正常跑官方版即可满足）。</p>
+    <h2>历史版本</h2>
+    <p class="lead">仅作存档，不再更新。新安装请使用官方版本。</p>
     <div class="card" style="overflow-x:auto">
       <table>
-        <thead>
-          <tr><th>项目</th><th>值</th></tr>
-        </thead>
+        <thead><tr><th>项目</th><th>值</th></tr></thead>
         <tbody>
-          <tr><td>版本</td><td><code>v2.9.2-zh-cn-12</code></td></tr>
+          <tr><td>最后版本</td><td><code>v2.9.2-zh-cn-12</code>（2026-11-10）</td></tr>
           <tr><td>文件</td><td><code>RHI-zh-CN-v2.9.2-zh-cn-12-win-x64.zip</code></td></tr>
           <tr><td>大小</td><td>64,692,216 字节（约 61.7 MiB）</td></tr>
           <tr><td>SHA256</td><td><code class="hash">9DCF0853D18BA4EF42BFCBBF3C885ADC49BD82B7AAA400383ACAE78B62C6E150</code></td></tr>
-          <tr><td>许可</td><td>GPL-3.0（随上游）</td></tr>
+          <tr><td>词条</td><td>1787 条，全口径扫描 STATIC 0 / DYNAMIC 0 缺失</td></tr>
+          <tr><td>下载</td><td><a href="https://github.com/DC1024/RHI/releases" target="_blank" rel="noopener">DC1024/RHI Releases</a>（只读存档）</td></tr>
         </tbody>
       </table>
     </div>
@@ -308,51 +258,38 @@
 <section id="faq">
   <div class="wrap">
     <h2>常见问题</h2>
-    <p class="lead">关于分支关系、覆盖安装和已知遗留项。</p>
 
-    <details>
-      <summary>这是官方版本吗？和上游什么关系？</summary>
+    <details open>
+      <summary>归档后旧版还能用吗？</summary>
       <div class="body">
-        <p>不是官方版本，本仓库是 <a href="https://github.com/RankFTW/RHI" target="_blank" rel="noopener">RankFTW/RHI</a>
-           的非官方分支。<strong>唯一功能性改动是新增简体中文界面</strong>，其余代码与上游保持同步。</p>
-        <p>翻译词条源自社区 <a href="https://github.com/RankFTW/RHI/pull/20" target="_blank" rel="noopener">PR #20</a>（原作者 HexBen123），
-           由本分支 rebase 到当前主线。遵循上游 GPL-3.0 许可，源码与所有修改均开放。</p>
-        <p>官方暂未提供中文支持。需要原版请到上游下载。</p>
+        <p>能启动，但停留在 2.9.2，不再获得任何新功能与修复，且程序内自更新是关闭的。
+           建议尽快运行一次官方安装器完成迁移。</p>
       </div>
     </details>
 
     <details>
-      <summary>覆盖安装后我的设置和模组会丢吗？</summary>
+      <summary>覆盖安装会丢设置或已装模组吗？</summary>
       <div class="body">
-        <p>不会。覆盖的是程序文件本身，游戏库、已安装的模组记录、各项设置都保存在用户数据目录里，
-           覆盖后照常读取。详细步骤见包内的 <code class="inl">README-patch.md</code>。</p>
+        <p>不会。游戏库、模组安装记录与各项设置都保存在用户数据目录，安装器只替换程序文件。</p>
       </div>
     </details>
 
     <details>
-      <summary>为什么关掉了自动更新？</summary>
+      <summary>官方中文翻译质量如何？</summary>
       <div class="body">
-        <p>两个原因：上游的更新安装器是官方英文版，点「立即更新」会把中文版覆盖回英文；
-           且本分支发布形态是免安装 zip，内置更新器依赖安装器流程，无法正确应用覆盖。</p>
-        <p>升级请到 Releases 页面手动下载新的 <code class="inl">v*-zh-cn-*</code> 包覆盖。</p>
+        <p>由社区译者维护，遵循项目术语表：ReShade、OptiScaler、DLSS、Streamline、NVIDIA 等专有名词
+           100% 保留英文原文；带占位符的格式串由 CI 校验，避免运行时报错。</p>
+        <p>归档时仍有 3 条 v2.9.6 新增文本未译（<code class="inl">Defer while gaming</code> 相关），
+           已作为 PR 提交上游补齐。</p>
       </div>
     </details>
 
     <details>
-      <summary>还有哪些地方没翻译？</summary>
+      <summary>还想反馈问题或参与翻译？</summary>
       <div class="body">
-        <p>本轮已把主界面、设置面板、全部对话框与提示、悬浮提示（ToolTip）、以及内置诊断面板的按钮全部汉化，
-           全口径扫描（<code class="inl">scan_full.py</code>）结果 <strong>STATIC 缺失 0 / DYNAMIC 缺失 0</strong>，
-           当前共 <strong>1787</strong> 条词条。详见仓库内 <code class="inl">ZH-CN-BUILD.md</code>。</p>
-      </div>
-    </details>
-
-    <details>
-      <summary>怎么参与或反馈？</summary>
-      <div class="body">
-        <p>直接开 issue 或 PR：<a href="https://github.com/DC1024/RHI" target="_blank" rel="noopener">github.com/DC1024/RHI</a>。
-           翻译改动集中在 <code class="inl">RenoDXCommander/Services/LocalizationService.cs</code> 的
-           <code class="inl">SimplifiedChinese</code> 字典，补充词条后跑一遍全口径扫描确认 0 缺失即可。</p>
+        <p>本项目已只读。请到上游
+           <a href="https://github.com/RankFTW/RHI" target="_blank" rel="noopener">RankFTW/RHI</a>
+           开 issue 或 PR，翻译流程见上游 <code class="inl">docs/translating.md</code>。</p>
       </div>
     </details>
   </div>
@@ -360,10 +297,10 @@
 
 <footer>
   <div class="wrap">
-    <span>RHI 简体中文版 · v2.9.2-zh-cn-12</span>
+    <span>RHI 简体中文分支 · 归档于 2026-12-10 · GPL-3.0</span>
     <span class="sp">
-      <a href="https://github.com/DC1024/RHI" target="_blank" rel="noopener">源码仓库</a> ·
-      <a href="https://github.com/DC1024/RHI/releases" target="_blank" rel="noopener">Releases</a> ·
+      <a href="https://github.com/DC1024/RHI" target="_blank" rel="noopener">存档仓库</a> ·
+      <a href="https://github.com/DC1024/RHI/releases" target="_blank" rel="noopener">历史版本</a> ·
       <a href="https://github.com/RankFTW/RHI" target="_blank" rel="noopener">上游 RankFTW/RHI</a>
     </span>
   </div>
