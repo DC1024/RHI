@@ -1,33 +1,31 @@
 # RHI — ReShade HDR Installer
 
-[![Build RHI zh-CN](https://github.com/DC1024/RHI/actions/workflows/build-zh-cn.yml/badge.svg)](https://github.com/DC1024/RHI/actions/workflows/build-zh-cn.yml)
-
-> ## 🇨🇳 Fork 说明 / Fork notice
+> ## 📦 已归档 / Archived (2026-12-10)
 >
-> **下载中文版**：[Releases 页面](https://github.com/DC1024/RHI/releases)（选最新的 `v*-zh-cn-*`）。每次打 `v*` 标签由 GitHub Actions 自动构建发布，每个版本提供两个包：
+> **官方版已内置简体中文，本分支的差异点已全部被上游覆盖，因此归档，不再发布新版本。**
 >
-> `RHI-zh-CN-<tag>-win-x64.zip`（约 35 MB）：
+> 请直接使用官方版本：<https://github.com/RankFTW/RHI/releases>
 >
-> - **全新安装**：整目录解压后运行 `RHI.exe`（**不要只拷 exe**）。
-> - **已装官方版**：解压后把**全部文件覆盖**进安装目录（默认 `C:\Program Files\RHI`）即可变中文，
->   不用重装，游戏列表、已装模组、设置全部保留。步骤见包内 `README-patch.md`。
+> - 官方自 **v2.9.6.4（2026-12-04）** 起内置简体中文语言包
+>   （`Languages/zh-CN.json`，5424 / 5427 条，99.94%），社区持续维护。
+> - 中文 Windows 上首次启动会自动选中简体中文；其他语言系统可在
+>   **Settings › Language › 简体中文** 手动切换（切换后需重启）。
+> - 需要便携使用时，官方版支持 `portable.mode`：在 `RHI.exe` 同级放置该空文件，
+>   所有数据即写入安装目录下的 `Data`，不再写入 `%LocalAppData%`，整个目录可直接拷走。
+> - 官方提供正常的程序内自更新，无需再手动覆盖。
 >
-> 官方那个约 100 MB 的 `RHI.exe` 是单文件发布，但**只替换 exe 是无效的**
-> （重新打包的单文件 exe 启动即崩 `0x80040111`），所以只能整目录覆盖。
+> ### 从本分支迁移
 >
-> 本仓库是 [RankFTW/RHI](https://github.com/RankFTW/RHI) 的非官方分支，**唯一改动是增加简体中文界面**，
-> 其余代码保持与上游同步。上游原作者不参与本分支，官方暂未提供中文支持（见 upstream issue #5 / #25 / #68，
-> 以及尚未合并的社区 PR #20、#53）。
+> 直接运行官方安装器即可，安装目录会覆盖为官方版；游戏列表、已装模组与设置保存在用户数据目录，
+> 不会丢失。装完在 Settings › Language 确认一次语言即可。
 >
-> English: this is an **unofficial fork** of RankFTW/RHI whose only functional change is an added
-> Simplified Chinese UI. Upstream is untouched otherwise.
+> 本仓库 **Releases 中的 `v*-zh-cn-*` 包为历史版本，不再更新**，仅留作存档。
+> 这些版本的程序内自更新是关闭的，因此不会自动迁移，需要手动安装官方版一次。
 >
-> - 默认分支：`zh-cn`（持续同步上游最新正式版）
-> - 切换语言：Settings → Language → 简体中文
-> - 翻译词条源自社区 PR [#20](https://github.com/RankFTW/RHI/pull/20)（HexBen123），本分支将其 rebase 到新主线
-> - 本项目遵循上游许可证 **GPL-3.0**，源码与所有修改均开放
->
-> 需要官方原版请到上游下载：<https://github.com/RankFTW/RHI>
+> English: this fork is **archived**. Upstream has shipped a built-in Simplified Chinese
+> language pack since **v2.9.6.4 (2026-12-04)** covering 5424 of 5427 strings (99.94%), which
+> supersedes every change this fork made. Please use <https://github.com/RankFTW/RHI> instead.
+> Historical `v*-zh-cn-*` releases remain available for reference only.
 
 **HDR mods, ReShade, DLSS and NVIDIA driver settings for your whole PC game library, from one window.**
 
